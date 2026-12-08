@@ -61,7 +61,9 @@ in
   environment.etc."containers/systemd".source = quadlets;
 
   systemd.tmpfiles.rules = [
-    "d /srv/podman 0750 svc-podman media -"
+    # Root-owned: tmpfiles refuses ("unsafe path transition") to chown anything
+    # under a directory owned by a non-root user when ownership changes again.
+    "d /srv/podman 0750 root media -"
     "d /srv/podman/home 0750 svc-podman media -"
     "L+ /srv/podman/quadlet - - - - ${quadlets}"
     "d /srv/podman/env 0750 root media -"

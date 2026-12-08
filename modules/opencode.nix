@@ -81,9 +81,14 @@ in
   users.users.miki.packages = [ opencodeRemote ];
 
   systemd.tmpfiles.rules = [
+    # tmpfiles creates missing parents as root, and then refuses to descend into
+    # a root-owned directory inside a user's home ("unsafe path transition"), so
+    # .config has to be declared first. serveragent's group is "users" (the
+    # isNormalUser default); "serveragent" is not a group and never was.
+    "d /home/serveragent/.config 0755 serveragent users -"
     "d ${cfgDir} 0755 serveragent opencode -"
     "d ${cfgDir}/agents 0755 serveragent opencode -"
-    "d ${cfgDir}/secrets 0700 serveragent serveragent -"
+    "d ${cfgDir}/secrets 0700 serveragent users -"
     "L+ ${cfgDir}/opencode.json - - - - ${opencodeConfig}"
     "L+ ${cfgDir}/agents/maintenance.md - - - - ${./opencode/agents/maintenance.md}"
     "L+ ${cfgDir}/agents/readonly.md - - - - ${./opencode/agents/readonly.md}"

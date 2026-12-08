@@ -15,11 +15,11 @@
   # leading `-` keeps a missing drive from failing systemd-tmpfiles-setup.
   # Reaching this path is what triggers the automount.
   systemd.tmpfiles.rules = [
-    "-d /mnt/exthdd/podman 2775 svc-podman media -"
-    "-d /mnt/exthdd/podman/jellyfin 2775 svc-podman media -"
-    "-d /mnt/exthdd/podman/jellyfin/downloads 2775 svc-podman media -"
-    "-d /mnt/exthdd/podman/jellyfin/media 2775 svc-podman media -"
-    "-d /mnt/exthdd/podman/jellyfin/media2 2775 svc-podman media -"
-    "-d /mnt/exthdd/podman/nextcloud/data 2775 svc-podman media -"
+    "d- /mnt/exthdd/podman 2775 svc-podman media -"
+    "d- /mnt/exthdd/podman/jellyfin 2775 svc-podman media -"
+    "d- /mnt/exthdd/podman/jellyfin/downloads 2775 svc-podman media -"
+    "d- /mnt/exthdd/podman/jellyfin/media 2775 svc-podman media -"
+    "d- /mnt/exthdd/podman/jellyfin/media2 2775 svc-podman media -"
+    "d- /mnt/exthdd/podman/nextcloud/data 2775 svc-podman media -"
   ];
 }
