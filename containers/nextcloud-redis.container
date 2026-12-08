@@ -4,7 +4,7 @@ After=network-online.target
 Wants=network-online.target
 
 [Container]
-Image=redis:7-alpine
+Image=docker.io/redis:7-alpine
 ContainerName=nextcloud-redis
 Network=cloud.network
 UserNS=keep-id:uid=1002,gid=3000

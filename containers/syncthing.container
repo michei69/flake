@@ -4,7 +4,7 @@ After=network-online.target
 Wants=network-online.target
 
 [Container]
-Image=syncthing/syncthing:latest
+Image=docker.io/syncthing/syncthing:latest
 ContainerName=syncthing
 Network=host
 Environment=PUID=1002 PGID=3000 TZ=Europe/Bucharest

@@ -4,7 +4,7 @@ After=network-online.target
 Wants=network-online.target
 
 [Container]
-Image=rootgg/plik:latest
+Image=docker.io/rootgg/plik:latest
 ContainerName=plik
 PublishPort=127.0.0.1:30001:8080
 UserNS=keep-id:uid=1002,gid=3000

@@ -4,7 +4,7 @@ After=network-online.target
 Wants=network-online.target
 
 [Container]
-Image=rustfs/rustfs:latest
+Image=docker.io/rustfs/rustfs:latest
 ContainerName=rustfs
 PublishPort=9000:9000
 PublishPort=9001:9001

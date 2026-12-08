@@ -4,7 +4,7 @@ After=network-online.target
 Wants=network-online.target
 
 [Container]
-Image=nextcloud/aio-whiteboard:latest
+Image=docker.io/nextcloud/aio-whiteboard:latest
 ContainerName=whiteboard
 Network=cloud.network
 PublishPort=127.0.0.1:3002:3002

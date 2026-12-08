@@ -4,7 +4,7 @@ After=network-online.target
 Wants=network-online.target
 
 [Container]
-Image=jellyfin/jellyfin:latest
+Image=docker.io/jellyfin/jellyfin:latest
 ContainerName=jellyfin
 Environment=TZ=Europe/Bucharest
 Network=media.network

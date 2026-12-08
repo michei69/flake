@@ -4,7 +4,7 @@ After=network-online.target
 Wants=network-online.target
 
 [Container]
-Image=nousresearch/hermes-agent:latest
+Image=docker.io/nousresearch/hermes-agent:latest
 ContainerName=hermes-furballs
 Environment=HERMES_DASHBOARD=1 TZ=Europe/Bucharest
 EnvironmentFile=/srv/podman/env/hermes.env

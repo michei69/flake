@@ -4,7 +4,7 @@ After=network-online.target
 Wants=network-online.target
 
 [Container]
-Image=nextcloud:latest
+Image=docker.io/nextcloud:latest
 ContainerName=nextcloud
 Network=cloud.network
 PublishPort=127.0.0.1:8080:80

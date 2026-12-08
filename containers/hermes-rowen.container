@@ -2,7 +2,7 @@
 Description=Hermes rowen (rootless, root inside container)
 
 [Container]
-Image=nousresearch/hermes-agent:latest
+Image=docker.io/nousresearch/hermes-agent:latest
 ContainerName=hermes-rowen
 Environment=HERMES_DASHBOARD=1 TZ=Europe/Bucharest
 EnvironmentFile=/srv/podman/env/hermes.env

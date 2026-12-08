@@ -4,7 +4,7 @@ After=network-online.target
 Wants=network-online.target
 
 [Container]
-Image=shlinkio/shlink:stable
+Image=docker.io/shlinkio/shlink:stable
 ContainerName=shlink
 PublishPort=127.0.0.1:30000:8080
 EnvironmentFile=/srv/podman/env/shlink.env
