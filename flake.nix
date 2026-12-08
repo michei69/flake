@@ -32,5 +32,22 @@
       };
 
       formatter.${system} = nixpkgs.legacyPackages.${system}.nixfmt-rfc-style;
+
+      # Quadlet files are only parsed by the systemd generator at boot, so a
+      # typo in one would otherwise ship silently. Run podman's own generator
+      # over them; it exits non-zero on unknown keys, bad values and missing
+      # units. Warnings about unqualified image names are expected here.
+      checks.${system}.quadlets =
+        let
+          pkgs = nixpkgs.legacyPackages.${system};
+        in
+        pkgs.runCommand "quadlet-check" { } ''
+          mkdir units
+          cp ${./containers}/*.container ${./containers}/*.network units/
+          QUADLET_UNIT_DIRS=$PWD/units \
+            ${pkgs.podman}/lib/systemd/system-generators/podman-system-generator \
+            --dryrun > /dev/null
+          touch $out
+        '';
     };
 }
