@@ -6,6 +6,7 @@ Wants=network-online.target
 [Container]
 Image=localhost/chrome-api:latest
 ContainerName=chrome-api
+Network=media.network
 PublishPort=8193:8193
 UserNS=keep-id:uid=1002,gid=3000
 Pull=never
