@@ -1,0 +1,20 @@
+[Unit]
+Description=AdGuard Home (rootless, host network)
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=docker.io/adguard/adguardhome:latest
+ContainerName=adguardhome
+Network=host
+UserNS=keep-id:uid=1002,gid=3000
+Volume=/srv/podman/data/adguard/work:/opt/adguardhome/work
+Volume=/srv/podman/data/adguard/conf:/opt/adguardhome/conf
+
+[Service]
+Restart=always
+RestartSec=5
+TimeoutStartSec=900
+
+[Install]
+WantedBy=default.target

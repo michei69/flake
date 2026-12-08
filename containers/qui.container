@@ -1,0 +1,21 @@
+[Unit]
+Description=qui (rootless)
+After=network-online.target qbittorrent.service
+Wants=network-online.target
+
+[Container]
+Image=ghcr.io/autobrr/qui:latest
+ContainerName=qui
+Network=media.network
+PublishPort=7476:7476
+UserNS=keep-id:uid=1002,gid=3000
+Volume=/srv/podman/data/qui:/config
+Volume=/mnt/exthdd/podman/jellyfin/downloads:/data/torrents
+
+[Service]
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=900
+
+[Install]
+WantedBy=default.target

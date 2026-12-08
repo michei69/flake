@@ -1,0 +1,21 @@
+[Unit]
+Description=Plik (rootless)
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=rootgg/plik:latest
+ContainerName=plik
+PublishPort=127.0.0.1:30001:8080
+UserNS=keep-id:uid=1002,gid=3000
+Volume=/srv/podman/data/plik/plikd.cfg:/home/plik/server/plikd.cfg:ro
+Volume=/srv/podman/data/plik/webapp:/webapp:ro
+Volume=/srv/podman/data/plik/data:/data
+AutoUpdate=registry
+
+[Service]
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

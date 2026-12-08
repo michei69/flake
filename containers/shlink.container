@@ -1,0 +1,21 @@
+[Unit]
+Description=Shlink (rootless)
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=shlinkio/shlink:stable
+ContainerName=shlink
+PublishPort=127.0.0.1:30000:8080
+EnvironmentFile=/srv/podman/env/shlink.env
+Environment=DEFAULT_DOMAIN=s.michei.dev IS_HTTPS_ENABLED=true
+UserNS=keep-id:uid=1002,gid=3000
+Volume=/srv/podman/data/shlink:/etc/shlink/data
+AutoUpdate=registry
+
+[Service]
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

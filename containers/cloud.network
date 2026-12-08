@@ -1,0 +1,7 @@
+[Unit]
+Description=cloud podman network
+
+[Network]
+NetworkName=cloud
+Subnet=172.21.0.0/24
+Gateway=172.21.0.1

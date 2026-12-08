@@ -1,0 +1,21 @@
+[Unit]
+Description=Prowlarr (rootless)
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=lscr.io/linuxserver/prowlarr:latest
+ContainerName=prowlarr
+Environment=PUID=1002 PGID=3000 UMASK=002 TZ=Europe/Bucharest
+Network=media.network
+PublishPort=9696:9696
+UserNS=keep-id:uid=1002,gid=3000
+Volume=/srv/podman/data/prowlarr:/config
+AutoUpdate=registry
+
+[Service]
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

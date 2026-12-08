@@ -1,0 +1,7 @@
+[Unit]
+Description=media podman network
+
+[Network]
+NetworkName=media
+Subnet=172.20.0.0/24
+Gateway=172.20.0.1

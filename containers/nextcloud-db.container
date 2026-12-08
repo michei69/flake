@@ -1,0 +1,20 @@
+[Unit]
+Description=Nextcloud PostgreSQL (rootless)
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=postgres:17-alpine
+ContainerName=nextcloud-db
+Network=cloud.network
+EnvironmentFile=/srv/podman/env/nextcloud.env
+UserNS=keep-id:uid=1002,gid=3000
+Volume=/srv/podman/data/nextcloud/postgres:/var/lib/postgresql/data
+AutoUpdate=registry
+
+[Service]
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,22 @@
+[Unit]
+Description=ripfetch (rootless, locally built)
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=localhost/ripfetch:latest
+ContainerName=ripfetch
+Network=media.network
+PublishPort=127.0.0.1:12322:12322
+Environment=PORT=12322 CORS_ORIGIN=https://games.michei.dev
+UserNS=keep-id:uid=1002,gid=3000
+Volume=/srv/podman/env/ripfetch.env:/app/.env:ro
+Volume=/srv/podman/data/ripfetch/data.db:/app/packages/server/data.db
+Pull=never
+
+[Service]
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,26 @@
+[Unit]
+Description=Arcane (rootless)
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=ghcr.io/getarcaneapp/manager:latest
+ContainerName=arcane
+User=0:0
+UserNS=keep-id
+PublishPort=127.0.0.1:3552:3552
+Volume=/run/user/1002/podman/podman.sock:/var/run/docker.sock
+Volume=/srv/podman/data/arcane:/app/data
+Environment=ARCANE_APP_URL=https://containers.michei.dev PUID=1002 PGID=3000
+EnvironmentFile=/srv/podman/env/arcane.env
+SecurityLabelDisable=true
+PodmanArgs=--cgroupns=host
+AutoUpdate=registry
+
+[Service]
+Restart=on-failure
+RestartSec=10
+TimeoutStartSec=900
+
+[Install]
+WantedBy=default.target

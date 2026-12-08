@@ -1,0 +1,26 @@
+[Unit]
+Description=qBittorrent (rootless)
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=lscr.io/linuxserver/qbittorrent:latest
+ContainerName=qbittorrent
+Environment=PUID=1002 PGID=3000 UMASK=002 TZ=Europe/Bucharest WEBUI_PORT=12321
+EnvironmentFile=/srv/podman/env/qbittorrent.env
+Network=media.network
+PublishPort=12321:12321
+PublishPort=6881:6881
+PublishPort=6881:6881/udp
+PublishPort=9876:9876
+UserNS=keep-id:uid=1002,gid=3000
+Volume=/srv/podman/data/qbittorrent:/config
+Volume=/mnt/exthdd/podman/jellyfin:/data
+
+[Service]
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=900
+
+[Install]
+WantedBy=default.target

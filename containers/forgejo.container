@@ -1,0 +1,21 @@
+[Unit]
+Description=Forgejo (rootless)
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=codeberg.org/forgejo/forgejo:15
+ContainerName=forgejo
+Environment=USER_UID=1002 USER_GID=3000 TZ=Europe/Bucharest
+PublishPort=3101:3000
+PublishPort=22:22
+UserNS=keep-id:uid=1002,gid=3000
+Volume=/srv/podman/data/forgejo:/data
+
+[Service]
+Restart=always
+RestartSec=5
+TimeoutStartSec=900
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,24 @@
+[Unit]
+Description=Nextcloud (rootless)
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=nextcloud:latest
+ContainerName=nextcloud
+Network=cloud.network
+PublishPort=127.0.0.1:8080:80
+EnvironmentFile=/srv/podman/env/nextcloud.env
+Environment=POSTGRES_HOST=nextcloud-db REDIS_HOST=nextcloud-redis NEXTCLOUD_TRUSTED_DOMAINS=cloud.michei.dev OVERWRITEHOST=cloud.michei.dev OVERWRITEPROTOCOL=https TRUSTED_PROXIES=172.21.0.0/24 PHP_UPLOAD_LIMIT=2G
+UserNS=keep-id:uid=1002,gid=3000
+Volume=/srv/podman/data/nextcloud/html:/var/www/html
+Volume=/mnt/exthdd/podman/nextcloud/data:/var/www/html/data
+AutoUpdate=registry
+
+[Service]
+Restart=always
+RestartSec=10
+TimeoutStartSec=900
+
+[Install]
+WantedBy=default.target

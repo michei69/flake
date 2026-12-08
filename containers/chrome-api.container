@@ -1,0 +1,18 @@
+[Unit]
+Description=chrome-api (rootless, locally built)
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=localhost/chrome-api:latest
+ContainerName=chrome-api
+PublishPort=8193:8193
+UserNS=keep-id:uid=1002,gid=3000
+Pull=never
+
+[Service]
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=default.target

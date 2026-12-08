@@ -1,0 +1,19 @@
+[Unit]
+Description=Nextcloud Redis (rootless)
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=redis:7-alpine
+ContainerName=nextcloud-redis
+Network=cloud.network
+UserNS=keep-id:uid=1002,gid=3000
+Volume=/srv/podman/data/nextcloud/redis:/data
+AutoUpdate=registry
+
+[Service]
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

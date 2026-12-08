@@ -1,0 +1,23 @@
+[Unit]
+Description=Hermes furballs (rootless, root inside container)
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=nousresearch/hermes-agent:latest
+ContainerName=hermes-furballs
+Environment=HERMES_DASHBOARD=1 TZ=Europe/Bucharest
+EnvironmentFile=/srv/podman/env/hermes.env
+PublishPort=9121:9119
+Volume=/mnt/exthdd/podman/hermes/furballs:/opt/data:U
+Volume=/srv/podman/data/hermes/hermes-sudo-init.sh:/etc/cont-init.d/99-sudo-init.sh:ro
+Memory=4G
+AutoUpdate=registry
+
+[Service]
+Restart=on-failure
+RestartSec=10
+TimeoutStartSec=900
+
+[Install]
+WantedBy=default.target

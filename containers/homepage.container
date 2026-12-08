@@ -1,0 +1,20 @@
+[Unit]
+Description=Homepage (rootless)
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=ghcr.io/gethomepage/homepage:latest
+ContainerName=homepage
+Environment=HOMEPAGE_ALLOWED_HOSTS=home.michei.dev PUID=1002 PGID=3000 TZ=Europe/Bucharest
+PublishPort=6789:3000
+UserNS=keep-id:uid=1002,gid=3000
+Volume=/srv/podman/data/homepage/config:/app/config
+
+[Service]
+Restart=on-failure
+RestartSec=5
+TimeoutStartSec=900
+
+[Install]
+WantedBy=default.target

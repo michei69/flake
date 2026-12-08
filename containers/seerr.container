@@ -1,0 +1,21 @@
+[Unit]
+Description=Seerr (rootless)
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=ghcr.io/seerr-team/seerr:latest
+ContainerName=seerr
+Environment=PUID=1002 PGID=3000 TZ=Europe/Bucharest PORT=5055
+Network=media.network
+PublishPort=5055:5055
+UserNS=keep-id:uid=1002,gid=3000
+Volume=/srv/podman/data/seerr:/app/config
+AutoUpdate=registry
+
+[Service]
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,20 @@
+[Unit]
+Description=EuroOffice (rootless)
+After=network-online.target
+Wants=network-online.target
+
+[Container]
+Image=nextcloud/aio-eurooffice:latest
+ContainerName=eurooffice
+Network=cloud.network
+PublishPort=127.0.0.1:8081:80
+EnvironmentFile=/srv/podman/env/nextcloud.env
+Environment=JWT_ENABLED=true JWT_HEADER=Authorization
+AutoUpdate=registry
+
+[Service]
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
