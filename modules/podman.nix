@@ -86,7 +86,9 @@ in
     "d /srv/podman/data/arcane 0750 svc-podman media -"
     "d /srv/podman/data/bazarr 0750 svc-podman media -"
     "d /srv/podman/data/cleanuparr 0750 svc-podman media -"
-    "d /srv/podman/data/forgejo 0750 svc-podman media -"
+    # forgejo runs as git (uid 1002 inside) while the image init chowns the
+    # mount root to root:root; 0751 lets git traverse it without chown games.
+    "d /srv/podman/data/forgejo 0751 svc-podman media -"
     "d /srv/podman/data/hermes 0755 root root -"
     "C /srv/podman/data/hermes/hermes-sudo-init.sh 0755 root root - ${./hermes-sudo-init.sh}"
     "d /srv/podman/data/homepage 0750 svc-podman media -"

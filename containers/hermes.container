@@ -10,13 +10,14 @@ Environment=HERMES_DASHBOARD=1 TZ=Europe/Bucharest
 EnvironmentFile=/srv/podman/env/hermes.env
 EnvironmentFile=/srv/podman/env/hermes-main.env
 PublishPort=9119:9119
-Volume=/mnt/exthdd/podman/hermes/main:/opt/data:U
+Volume=/mnt/exthdd/podman/hermes/main:/opt/data
 Volume=/srv/podman/data/hermes/hermes-sudo-init.sh:/etc/cont-init.d/99-sudo-init.sh:ro
+Exec=sleep infinity
 Memory=4G
 AutoUpdate=registry
 
 [Service]
-Restart=on-failure
+Restart=always
 RestartSec=10
 TimeoutStartSec=900
 

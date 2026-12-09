@@ -9,7 +9,6 @@ ContainerName=sonarr
 Environment=PUID=1002 PGID=3000 UMASK=002 TZ=Europe/Bucharest
 Network=media.network
 PublishPort=8989:8989
-UserNS=keep-id:uid=1002,gid=3000
 Volume=/srv/podman/data/sonarr:/config
 Volume=/mnt/exthdd/podman/jellyfin:/data
 AutoUpdate=registry

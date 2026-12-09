@@ -10,7 +10,7 @@ Network=host
 Environment=PUID=1002 PGID=3000 TZ=Europe/Bucharest
 UserNS=keep-id:uid=1002,gid=3000
 Volume=/srv/podman/data/syncthing:/var/syncthing
-Volume=/mnt/exthdd/POZE:/var/syncthing/POZE
+Volume=/mnt/exthdd/podman/POZE:/var/syncthing/POZE
 AutoUpdate=registry
 
 [Service]

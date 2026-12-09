@@ -11,6 +11,14 @@
     ];
   };
 
+  # The rustfs quadlet mounts /srv/podman/data/rustfs/logs; keep that path
+  # without moving the data off the external disk.
+  fileSystems."/srv/podman/data/rustfs" = {
+    device = "/mnt/exthdd/podman/rustfs";
+    fsType = "none";
+    options = [ "bind" "nofail" ];
+  };
+
   # `d` adjusts ownership on every activation, not just at creation, and the
   # leading `-` keeps a missing drive from failing systemd-tmpfiles-setup.
   # Reaching this path is what triggers the automount.
@@ -20,6 +28,6 @@
     "d- /mnt/exthdd/podman/jellyfin/downloads 2775 svc-podman media -"
     "d- /mnt/exthdd/podman/jellyfin/media 2775 svc-podman media -"
     "d- /mnt/exthdd/podman/jellyfin/media2 2775 svc-podman media -"
-    "d- /mnt/exthdd/podman/nextcloud/data 2775 svc-podman media -"
+    "d- /mnt/exthdd/podman/nextcloud/data 2770 - - -"
   ];
 }

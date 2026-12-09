@@ -18,7 +18,6 @@ let
         "/home/serveragent/.graymatter"
         "mcp"
         "serve"
-        "--no-create"
       ];
       cwd = "/home/serveragent";
       codemode = false;

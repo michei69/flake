@@ -8,7 +8,6 @@ Image=ghcr.io/flaresolverr/flaresolverr:latest
 ContainerName=flaresolverr
 Environment=LOG_LEVEL=info TZ=Europe/Bucharest
 Network=media.network
-UserNS=keep-id:uid=1002,gid=3000
 AutoUpdate=registry
 
 [Service]

@@ -16,6 +16,7 @@
     ../../modules/nextcloud.nix
     ../../modules/maintenance.nix
     ../../modules/opencode.nix
+    ../../modules/samba.nix
   ];
 
   networking.hostName = "homelab";

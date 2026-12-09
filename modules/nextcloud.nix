@@ -16,8 +16,10 @@ let
 in
 {
   systemd.tmpfiles.rules = [
-    "d /srv/podman/data/nextcloud 0750 svc-podman media -"
-    "d /srv/podman/data/nextcloud/html 0750 svc-podman media -"
+    # Apache runs as the container www-data (not svc-podman); keep the dirs
+    # traversable without letting tmpfiles fight the image's chown.
+    "d /srv/podman/data/nextcloud 0751 - - -"
+    "d /srv/podman/data/nextcloud/html 0751 - - -"
     "d /srv/podman/data/nextcloud/postgres 0750 svc-podman media -"
     "d /srv/podman/data/nextcloud/redis 0750 svc-podman media -"
     "d /srv/podman/data/eurooffice 0750 svc-podman media -"

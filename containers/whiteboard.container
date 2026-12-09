@@ -9,7 +9,6 @@ ContainerName=whiteboard
 Network=cloud.network
 PublishPort=127.0.0.1:3002:3002
 Environment=REDIS_HOST=nextcloud-redis REDIS_PORT=6379 REDIS_USER= REDIS_HOST_PASSWORD= REDIS_DB_INDEX=0 AIO_LOG_LEVEL=info
-UserNS=keep-id:uid=1002,gid=3000
 AutoUpdate=registry
 
 [Service]

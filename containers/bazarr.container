@@ -9,7 +9,6 @@ ContainerName=bazarr
 Environment=PUID=1002 PGID=3000 UMASK=002 TZ=Europe/Bucharest
 Network=media.network
 PublishPort=6767:6767
-UserNS=keep-id:uid=1002,gid=3000
 Volume=/srv/podman/data/bazarr:/config
 Volume=/mnt/exthdd/podman/jellyfin/media:/data/media
 AutoUpdate=registry

@@ -3,8 +3,18 @@
 let
   envDir = "/srv/podman/env";
 
-  proxied = upstream: extra: {
-    listen = [{ addr = "127.0.0.1"; port = 80; }];
+  # Cloudflare terminates client TLS at the edge and speaks HTTPS to this
+  # origin. Everything behind the tunnel is michei.dev / *.michei.dev, so one
+  # ACME wildcard covers it - no Cloudflare Origin CA cert to manage.
+  # addSSL is required: 26.11 derives ssl_certificate emission from
+  # onlySSL/addSSL/forceSSL, not from `listen.ssl = true`.
+  tunnelTLS = {
+    listen = [{ addr = "127.0.0.1"; port = 443; ssl = true; }];
+    useACMEHost = "michei.dev";
+    addSSL = true;
+  };
+
+  proxied = upstream: extra: tunnelTLS // {
     locations."/" = {
       proxyPass = upstream;
       proxyWebsockets = true;
@@ -15,6 +25,7 @@ let
   direct = name: upstream: {
     listen = [{ addr = "0.0.0.0"; port = 443; ssl = true; }];
     useACMEHost = name;
+    addSSL = true;
     locations."/" = {
       proxyPass = upstream;
       proxyWebsockets = true;
@@ -22,8 +33,7 @@ let
   };
 
   proxiedVhosts = {
-    "michei.dev" = {
-      listen = [{ addr = "127.0.0.1"; port = 80; }];
+    "michei.dev" = tunnelTLS // {
       root = "/srv/www/blog";
       extraConfig = ''
         index index.html;
@@ -38,8 +48,7 @@ let
       };
     };
     "git.michei.dev" = proxied "http://127.0.0.1:3101" "client_max_body_size 0;";
-    "cloud.michei.dev" = {
-      listen = [{ addr = "127.0.0.1"; port = 80; }];
+    "cloud.michei.dev" = tunnelTLS // {
       extraConfig = "client_max_body_size 2G;";
       locations = {
         "/" = {
@@ -84,6 +93,7 @@ let
   };
 
   certDomains = [
+    "michei.dev"
     "containers.michei.dev"
     "home.michei.dev"
     "qui.michei.dev"
@@ -98,6 +108,7 @@ in
     defaults.email = "abuse@michei.dev";
     certs = lib.genAttrs certDomains (domain: {
       inherit domain;
+      extraDomainNames = lib.optional (domain == "michei.dev") "*.michei.dev";
       dnsProvider = "cloudflare";
       credentialFiles."CLOUDFLARE_DNS_API_TOKEN_FILE" = "${envDir}/cloudflare-acme-token";
       group = "nginx";
@@ -130,9 +141,23 @@ in
       credentialsFile = "${envDir}/cloudflared/credentials.json";
       default = "http_status:404";
       ingress = lib.mapAttrs' (hostname: _: lib.nameValuePair hostname {
-        service = "http://127.0.0.1:80";
+        # TLS to the loopback origin with the *.michei.dev wildcard. Pin the
+        # verification name: cloudflared dials 127.0.0.1, which the cert has no
+        # IP SAN for ("cannot validate certificate ... no IP SANs").
+        service = "https://127.0.0.1:443";
+        originRequest.originServerName = hostname;
       }) proxiedVhosts;
     };
+  };
+
+  # WiFi associates after network-online.target; without a backoff the unit
+  # burns its 5 restarts in ~1s and stays dead until the next boot.
+  systemd.services."cloudflared-tunnel-homelab" = {
+    serviceConfig = {
+      Restart = lib.mkForce "always";
+      RestartSec = "30s";
+    };
+    unitConfig.StartLimitIntervalSec = 0;
   };
 
   services.tailscale = {

@@ -7,7 +7,6 @@ Wants=network-online.target
 Image=ghcr.io/getarcaneapp/manager:latest
 ContainerName=arcane
 User=0:0
-UserNS=keep-id
 PublishPort=127.0.0.1:3552:3552
 Volume=/run/user/1002/podman/podman.sock:/var/run/docker.sock
 Volume=/srv/podman/data/arcane:/app/data

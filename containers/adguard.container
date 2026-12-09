@@ -7,7 +7,6 @@ Wants=network-online.target
 Image=docker.io/adguard/adguardhome:latest
 ContainerName=adguardhome
 Network=host
-UserNS=keep-id:uid=1002,gid=3000
 Volume=/srv/podman/data/adguard/work:/opt/adguardhome/work
 Volume=/srv/podman/data/adguard/conf:/opt/adguardhome/conf
 
